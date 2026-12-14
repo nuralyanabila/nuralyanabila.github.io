@@ -74,24 +74,34 @@
       color: var(--accent);
     }
 
-    /* Hero Section */
+    /* Hero Section: Left Text + Right Arch Window Photo */
     .hero {
-      min-height: 75vh;
+      min-height: 78vh;
       display: flex;
       align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 2rem;
-      background: radial-gradient(circle at top, #ffffff 0%, var(--bg-color) 75%);
+      padding: 4rem 2rem;
+      background: radial-gradient(circle at top right, #ffffff 0%, var(--bg-color) 75%);
       border-bottom: 1px solid var(--silver);
     }
 
-    .hero-content {
-      max-width: 650px;
+    .hero-container {
+      max-width: 1000px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 3rem;
     }
 
-    .hero h1 {
-      font-size: 2.75rem;
+    .hero-text {
+      flex: 1;
+      text-align: left;
+      max-width: 560px;
+    }
+
+    .hero-text h1 {
+      font-size: 2.85rem;
       margin-bottom: 1rem;
       line-height: 1.2;
       color: var(--text-main);
@@ -101,10 +111,29 @@
       color: var(--accent);
     }
 
-    .hero p {
+    .hero-text p {
       font-size: 1.15rem;
       color: var(--text-muted);
       margin-bottom: 2rem;
+    }
+
+    .hero-image-wrapper {
+      flex-shrink: 0;
+      padding: 10px;
+      background-color: var(--card-bg);
+      border: 2px solid var(--silver);
+      border-radius: 170px 170px 20px 20px; /* Outer arch window trim */
+      box-shadow: 0 12px 28px rgba(114, 28, 50, 0.12);
+    }
+
+    .arch-window-pic {
+      width: 280px;
+      height: 360px;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      border-radius: 160px 160px 14px 14px; /* Curved arch window shape */
+      border: 1px solid var(--silver-highlight);
     }
 
     .btn {
@@ -159,7 +188,40 @@
       color: var(--accent);
     }
 
-    /* Project Grid */
+    /* Education Card with Photo */
+    .edu-card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--silver);
+      border-radius: 10px;
+      padding: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      box-shadow: 0 4px 14px rgba(43, 33, 36, 0.04);
+    }
+
+    .edu-img {
+      width: 90px;
+      height: 90px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--silver);
+      flex-shrink: 0;
+    }
+
+    .edu-details h3 {
+      color: var(--accent);
+      margin-bottom: 0.25rem;
+    }
+
+    .edu-date {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    /* Project Grid with Photos */
     .project-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -169,10 +231,10 @@
 
     .project-card {
       background-color: var(--card-bg);
-      padding: 1.5rem;
       border-radius: 10px;
       border: 1px solid var(--silver);
       box-shadow: 0 4px 14px rgba(43, 33, 36, 0.04);
+      overflow: hidden;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -182,6 +244,21 @@
     .project-card:hover {
       transform: translateY(-4px);
       border-color: var(--accent);
+    }
+
+    .project-img {
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+      border-bottom: 1px solid var(--silver);
+    }
+
+    .project-body {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+      justify-content: space-between;
     }
 
     .project-card h3 {
@@ -211,6 +288,32 @@
 
     .card-links a:hover {
       text-decoration: underline;
+    }
+
+    /* Reflection Box */
+    .reflection-card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--silver);
+      border-left: 5px solid var(--accent);
+      border-radius: 10px;
+      padding: 2rem;
+      box-shadow: 0 4px 14px rgba(43, 33, 36, 0.04);
+    }
+
+    .reflection-card h3 {
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+      font-size: 1.2rem;
+    }
+
+    .reflection-card p {
+      color: var(--text-main);
+      font-size: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .reflection-card p:last-child {
+      margin-bottom: 0;
     }
 
     /* Footer */
@@ -256,37 +359,72 @@
       margin-bottom: 0;
     }
 
-    @media (max-width: 600px) {
-      .hero h1 { font-size: 2rem; }
-      .navbar { flex-direction: column; gap: 0.75rem; }
+    /* Mobile Responsiveness */
+    @media (max-width: 768px) {
+      .hero-container {
+        flex-direction: column-reverse;
+        text-align: center;
+        gap: 2rem;
+      }
+      .hero-text {
+        text-align: center;
+      }
+      .hero-text h1 {
+        font-size: 2.15rem;
+      }
+      .arch-window-pic {
+        width: 230px;
+        height: 295px;
+      }
+      .navbar {
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+      .edu-card {
+        flex-direction: column;
+        text-align: center;
+      }
     }
   </style>
 </head>
 <body>
 
+  <!-- Top Navigation Bar (Reflection placed between Works and Contact) -->
   <header>
     <nav class="navbar">
-      <a href="#home" class="logo">SCST1133</a>
+      <a href="#home" class="logo">Alya Nabila</a>
       <ul class="nav-links">
         <li><a href="#about">About</a></li>
-        <li><a href="#projects">Projects</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#projects">Works</a></li>
+        <li><a href="#reflection">Reflection</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
   </header>
 
+  <!-- Hero Section: Left Text + Right Arch Window Photo -->
   <section id="home" class="hero">
-    <div class="hero-content">
-      <h1>Hi, I'm <span class="highlight">Nur Alya Nabila</span></h1>
-      <p>First Year Data Engineering Student from Faculty of Computing in University Teknologi Malaysia</p>
-      <a href="#projects" class="btn">View My Work</a>
+    <div class="hero-container">
+      
+      <div class="hero-text">
+        <h1>Hi, I'm <span class="highlight">Nur Alya Nabila</span></h1>
+        <p>Computer Science Student & Aspiring Developer passionate about data engineering, logic systems, and web design.</p>
+        <a href="#projects" class="btn">View My Work</a>
+      </div>
+
+      <div class="hero-image-wrapper">
+        <img src="me.jpg" alt="Nur Alya Nabila" class="arch-window-pic">
+      </div>
+
     </div>
   </section>
 
+  <!-- About Section -->
   <section id="about" class="container">
-    <h2>EDUCATION</h2>
+    <h2>About Me</h2>
     <p>
-      OCTOBER 2026 - PRESENT</b> Universiti Teknologi Malaysia </b> JULY 2025 - APRIL 2026 </b> Centre of Foundation Studies UiTM Dengkil</b> 2020 - 2024 </b> Sekolah Tun Fatimah Johor Bahru 
+      I am currently pursuing my studies at Universiti Teknologi Malaysia (UTM). I enjoy building clean web interfaces, solving logical problems, and working with data pipelines.
     </p>
     <div class="skills">
       <span class="badge">HTML & CSS</span>
@@ -297,43 +435,91 @@
     </div>
   </section>
 
-  <section id="projects" class="container">
-    <h2>Featured Projects</h2>
-    <div class="project-grid">
-      <div class="project-card">
-        <h3>Industry Talk: Creative Thinking</h3>
-        <p>A report on Industry Talk by DR. Zahari Othman.</p>
-        <div class="card-links">
-          <a href="https://nuralyanabila.github.io/S03-G6/Assignment1/S03-G6%20.pdf" target="_blank">Report</a>
-          <a href="https://github.com/nuralyanabila/S03-G6/blob/main/Assignment1/Log%20Activity.md" target="_blank">Log Activity</a>
-        </div>
-      </div>
-
-      <div class="project-card">
-        <h3>Engineering Lifecycle Video</h3>
-        <p>A video on engineering lifecycle case study about the TNB Smart Meter done by S03-G6.</p>
-        <div class="card-links">
-          <a href="https://youtu.be/SU5RSeYvB2Y" target="_blank">Youtube video</a>
-        </div>
-      </div>
-
-      <div class="project-card">
-        <h3>ORTECH Report</h3>
-        <p>A report on Industry Talk 2 by ORTECH about the stages of analytics project and design thinking.</p>
-        <div class="card-links">
-          <a href="#" target="_blank">Source Code</a>
-        </div>
+  <!-- Education Section -->
+  <section id="education" class="container">
+    <h2>Education</h2>
+    <div class="edu-card">
+      <img src="utm-logo.png" alt="UTM Logo" class="edu-img">
+      <div class="edu-details">
+        <h3>Universiti Teknologi Malaysia (UTM)</h3>
+        <p class="edu-date">2026 – Present</p>
+        <p>Relevant Coursework: Propositional & Digital Logic, C++ Programming, Data Engineering.</p>
       </div>
     </div>
   </section>
 
+  <!-- Works / Projects Section -->
+  <section id="projects" class="container">
+    <h2>My Works</h2>
+    <div class="project-grid">
+      
+      <!-- Card 1: Industry Talk Creative Thinking -->
+      <div class="project-card">
+        <img src="talk1.jpg" alt="Industry Talk Creative Thinking" class="project-img">
+        <div class="project-body">
+          <div>
+            <h3>Industry Talk: Creative Thinking</h3>
+            <p>Key takeaways and insights gained from the industry talk session on applying creative thinking in technology and problem-solving.</p>
+          </div>
+          <div class="card-links">
+            <a href="#" target="_blank">View Report</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2: ORTECH -->
+      <div class="project-card">
+        <img src="ortech.jpg" alt="ORTECH" class="project-img">
+        <div class="project-body">
+          <div>
+            <h3>ORTECH</h3>
+            <p>Project documentation and exploration of technological solutions, system workflows, and practical applications.</p>
+          </div>
+          <div class="card-links">
+            <a href="#" target="_blank">View Details</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3: C++ Computational Tool -->
+      <div class="project-card">
+        <img src="project3.jpg" alt="C++ Computational Tool" class="project-img">
+        <div class="project-body">
+          <div>
+            <h3>C++ Computational Tool</h3>
+            <p>Developed precision calculation utilities using modern C++ type casting and structured programming.</p>
+          </div>
+          <div class="card-links">
+            <a href="test1.cpp" target="_blank">Source Code</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Reflection Section (Before Contact) -->
+  <section id="reflection" class="container">
+    <h2>Reflection</h2>
+    <div class="reflection-card">
+      <h3>My Learning Journey & Takeaways</h3>
+      <p>
+        Write your reflection here. For example, you can share what you learned from attending the Industry Talk on Creative Thinking, working on ORTECH, and building your first semester technical projects at UTM.
+      </p>
+      <p>
+        You can also add a second paragraph reflecting on the challenges you overcame, how your problem-solving mindset has grown, and your goals for the upcoming semester.
+      </p>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
   <footer id="contact">
     <h2>Get In Touch</h2>
     <p>Feel free to reach out for collaborations or academic projects.</p>
     <div class="social-links">
       <a href="https://github.com/nuralyanabila" target="_blank">GitHub</a>
-      <a href="nur.alya.nabila@graduate.utm.my">Email</a>
-      <a href="https://www.linkedin.com/in/nur-alya-nabila-mohd-nawawi-685523445/" target="_blank">LinkedIn</a>
+      <a href="mailto:your.email@example.com">Email</a>
+      <a href="#" target="_blank">LinkedIn</a>
     </div>
     <p class="copyright">&copy; 2026 Nur Alya Nabila. Hosted on GitHub Pages.</p>
   </footer>
