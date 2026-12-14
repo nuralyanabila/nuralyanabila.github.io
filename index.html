@@ -3,42 +3,91 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My SCST1133 E-Portfolio</title>
+  <title>Nur Alya Nabila | Portfolio</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
+  <!-- Navigation -->
   <header>
-    <h1>Your Name</h1>
-    <p>SCST1133 Data Engineering Ecosystem</p>
-    <nav>
-      <a href="#about">About</a>
-      <a href="#work">Selected Work</a>
-      <a href="#reflection">Reflection</a>
+    <nav class="navbar">
+      <a href="#home" class="logo">Alya Nabila</a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
     </nav>
   </header>
 
-  <main>
-    <section id="about">
-      <h2>Professional Profile</h2>
-      <p>Write a short professional introduction here.</p>
-    </section>
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="hero-content">
+      <h1>Hi, I'm <span class="highlight">Nur Alya Nabila</span></h1>
+      <p>Computer Science Student & Aspiring Developer passionate about data engineering, logic systems, and web design.</p>
+      <a href="#projects" class="btn">View My Work</a>
+    </div>
+  </section>
 
-    <section id="work">
-      <h2>Selected Work</h2>
-      <article>
-        <h3>Design Thinking and Figma</h3>
-        <img src="images/project-screenshot.png"
-             alt="Screenshot of my Figma prototype">
-        <p>Explain the artifact and your contribution.</p>
-      </article>
-    </section>
+  <!-- About Section -->
+  <section id="about" class="container">
+    <h2>About Me</h2>
+    <p>
+      I am currently pursuing my studies at Universiti Teknologi Malaysia (UTM). I enjoy building clean web interfaces, solving logical problems, and working with data pipelines.
+    </p>
+    <div class="skills">
+      <span class="badge">HTML & CSS</span>
+      <span class="badge">C++</span>
+      <span class="badge">Data Engineering</span>
+      <span class="badge">Digital Logic</span>
+      <span class="badge">Git & GitHub</span>
+    </div>
+  </section>
 
-    <section id="reflection">
-      <h2>Course Reflection</h2>
-      <p>Explain what you learned and what you would improve.</p>
-    </section>
-  </main>
+  <!-- Projects Section -->
+  <section id="projects" class="container">
+    <h2>Featured Projects</h2>
+    <div class="project-grid">
+      
+      <div class="project-card">
+        <h3>Smart Meter Data Pipeline</h3>
+        <p>Designed a data engineering lifecycle architecture for processing IoT electricity smart meter readings.</p>
+        <div class="card-links">
+          <a href="#" target="_blank">View Report</a>
+          <a href="#" target="_blank">GitHub Repo</a>
+        </div>
+      </div>
 
-  <footer><p>© 2026 Your Name</p></footer>
+      <div class="project-card">
+        <h3>Digital Logic Alarm System</h3>
+        <p>Constructed truth tables, Boolean expressions, and timing diagrams for a multi-input alarm output circuit.</p>
+        <div class="card-links">
+          <a href="#" target="_blank">Documentation</a>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <h3>C++ Computational Tool</h3>
+        <p>Developed precision calculation utilities using modern C++ type casting and structured programming.</p>
+        <div class="card-links">
+          <a href="#" target="_blank">Source Code</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <footer id="contact">
+    <h2>Get In Touch</h2>
+    <p>Feel free to reach out for collaborations or academic projects.</p>
+    <div class="social-links">
+      <a href="https://github.com/nuralyanabila" target="_blank">GitHub</a>
+      <a href="mailto:your.email@example.com">Email</a>
+      <a href="#" target="_blank">LinkedIn</a>
+    </div>
+    <p class="copyright">&copy; 2026 Nur Alya Nabila. Hosted on GitHub Pages.</p>
+  </footer>
+
 </body>
 </html>
